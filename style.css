@@ -1,13 +1,4 @@
 
-/* =========================================================
-   BEYOND THE CODE — RESPONSIVE PORTFOLIO JOURNAL
-   ========================================================= */
-
-
-/* =========================================================
-   1. GLOBAL VARIABLES AND BASE STYLES
-   ========================================================= */
-
 :root {
     --bg: #0b1018;
     --panel: #111a25;
@@ -1267,12 +1258,50 @@ h3 em {
 
 
     /* Gallery */
-
-    .gallery {
+/* chages */
+   /*  .gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
         gap: 9px;
-    }
+    } */
+
+
+
+
+
+/* Gallery - Mobile Image Enlargement */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.gallery .image-slot {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.gallery .image-slot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.gallery .image-slot small {
+    bottom: 12px;
+    left: 14px;
+    font-size: 10px;
+}
+
+
+
+/*end here */
 
     .image-slot {
         min-height: 0;
@@ -1395,5 +1424,127 @@ h3 em {
     .reveal {
         opacity: 1;
         transform: none;
+    }
+}
+
+
+
+
+
+
+/* =========================================================
+   18. MOBILE HERO OVERLAP FIX
+   ========================================================= */
+
+@media screen and (max-width: 680px) {
+
+    /* Keep hero content above the illustration */
+    .hero-content {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+    }
+
+    /* Give the statistics their own space */
+    .hero-meta {
+        position: relative;
+        z-index: 4;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        margin-top: 40px;
+    }
+
+    .hero-meta div {
+        min-width: 0;
+    }
+
+    .hero-meta strong {
+        font-size: 23px;
+    }
+
+    .hero-meta span {
+        font-size: 7px;
+        letter-spacing: 1px;
+        line-height: 1.5;
+    }
+
+    /* Put the animated code card below the statistics */
+    .hero-art {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: auto;
+        min-height: 390px;
+        margin: 45px 0 0;
+        padding: 25px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: none;
+    }
+
+    /* Make the code card fit the phone */
+    .code-card {
+        position: relative;
+        width: calc(100% - 30px);
+        max-width: 370px;
+        transform-origin: center;
+    }
+
+    .code-card pre {
+        font-size: clamp(9px, 2.8vw, 12px);
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Keep decorative elements within the illustration */
+    .chip-one {
+        top: 5px;
+        right: 0;
+        z-index: 2;
+    }
+
+    .chip-two {
+        bottom: 12px;
+        left: 0;
+        z-index: 2;
+    }
+
+    .hero-stamp {
+        right: 0;
+        bottom: 5px;
+        z-index: 2;
+    }
+
+    .orbit {
+        pointer-events: none;
+    }
+}
+
+/* Extra-small phones */
+@media screen and (max-width: 380px) {
+
+    .hero-meta {
+        gap: 6px;
+    }
+
+    .hero-meta strong {
+        font-size: 21px;
+    }
+
+    .hero-meta span {
+        font-size: 6px;
+        letter-spacing: .7px;
+    }
+
+    .code-card pre {
+        font-size: 9px;
+        padding: 13px;
+    }
+
+    .hero-art {
+        min-height: 370px;
     }
 }
